@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>TITANglass</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #000000;
+      /* Fundal cu sfere albastre/turcoaz ca în imaginea ta */
+      background-image: 
+        radial-gradient(circle at 25% 20%, rgba(0, 180, 216, 0.45) 0%, transparent 35%),
+        radial-gradient(circle at 75% 45%, rgba(0, 119, 182, 0.5) 0%, transparent 40%),
+        radial-gradient(circle at 30% 75%, rgba(72, 202, 228, 0.4) 0%, transparent 38%),
+        radial-gradient(circle at 70% 85%, rgba(3, 4, 94, 0.6) 0%, transparent 45%);
+      color: #ffffff;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Container optimizat pentru Unihertz Titan 2 Elite (1080x1200 / raport 9:10) */
+    .titan-screen {
+      width: 100%;
+      max-width: 540px;
+      height: 100%;
+      max-height: 600px;
+      aspect-ratio: 9 / 10;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Efectul de sticla 3D (Glassmorphism) */
+    .glass-box {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.6),
+        inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Widget Ceas & Vreme de sus */
+    .weather-widget {
+      border-radius: 28px;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clock-time {
+      font-size: 3.4rem;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .clock-date {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 6px;
+    }
+
+    .weather-info {
+      text-align: right;
+    }
+
+    .weather-temp {
+      font-size: 2.2rem;
+      font-weight: 300;
+    }
+
+    .weather-desc {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Grila de iconite din mijloc */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 12px;
+      padding: 10px 4px;
+    }
+
+    .app-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      transition: transform 0.15s ease;
+    }
+
+    .app-icon:active {
+      transform: scale(0.92);
+    }
+
+    .app-label {
+      font-size: 0.78rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Bara de jos (Dock) */
+    .dock-bar {
+      border-radius: 28px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .dock-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+    }
+
+    /* Culori neon pentru simboluri */
+    .neon-green { color: #00ff66; text-shadow: 0 0 10px rgba(0, 255, 102, 0.7); }
+    .neon-blue { color: #00d4ff; text-shadow: 0 0 10px rgba(0, 212, 255, 0.7); }
+    .neon-pink { color: #ff2a85; text-shadow: 0 0 10px rgba(255, 42, 133, 0.7); }
+    .neon-red { color: #ff2a2a; text-shadow: 0 0 10px rgba(255, 42, 42, 0.7); }
+    .neon-orange { color: #ff5500; text-shadow: 0 0 10px rgba(255, 85, 0, 0.7); }
+    .neon-silver { color: #e0f7fa; text-shadow: 0 0 10px rgba(224, 247, 250, 0.6); }
+  </style>
+</head>
+<body>
+
+  <div class="titan-screen">
+    <!-- Widget Ceas si Vreme -->
+    <div class="weather-widget glass-box">
+      <div>
+        <div class="clock-time" id="clock">19:25</div>
+        <div class="clock-date" id="date">Sâm., 29 nov.</div>
+      </div>
+      <div class="weather-info">
+        <div class="weather-temp">🌙 -5°C</div>
+        <div class="weather-desc">Seninătate</div>
+        <div class="weather-desc">📍 Urodziny</div>
+      </div>
+    </div>
+
+    <!-- Grila 4x2 de aplicatii -->
+    <div class="app-grid">
+      <div class="app-item"><div class="app-icon glass-box neon-green">💬</div><span class="app-label">WhatsApp</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-blue">✈️</div><span class="app-label">Telegram</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-pink">📸</div><span class="app-label">Instagram</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-red">▶️</div><span class="app-label">YouTube</span></div>
+
+      <div class="app-item"><div class="app-icon glass-box neon-red">✉️</div><span class="app-label">Gmail</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-blue">🌐</div><span class="app-label">Chrome</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-orange">👽</div><span class="app-label">Reddit</span></div>
+      <div class="app-item"><div class="app-icon glass-box neon-red">🎬</div><span class="app-label">Netflix</span></div>
+    </div>
+
+    <!-- Dock de jos -->
+    <div class="dock-bar glass-box">
+      <div class="dock-icon glass-box neon-blue">📞</div>
+      <div class="dock-icon glass-box neon-blue">💭</div>
+      <div class="dock-icon glass-box neon-silver">⚙️</div>
+      <div class="dock-icon glass-box neon-blue">📷</div>
+      <div class="dock-icon glass-box neon-green">🖼️</div>
+    </div>
+  </div>
+
+  <script>
+    // Actualizeaza ceasul automat la ora reala a telefonului
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>
